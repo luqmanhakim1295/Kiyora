@@ -1,0 +1,130 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- VFX layer for "Sembang Santai" interview edit. All overlays stay inside the
+     centred 4:5 safe zone (1080x1350, y 285..1635) so the ad works when cropped to 4:5. -->
+<link rel="stylesheet" href="../src/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:'Montserrat',sans-serif}
+#stage{position:absolute;inset:0;overflow:hidden}
+#base{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:50% 50%}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 58%,rgba(0,0,0,.38) 100%)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#leak{position:absolute;inset:-20%;background:radial-gradient(circle at 20% 30%,rgba(255,170,60,.55),transparent 40%),radial-gradient(circle at 80% 70%,rgba(255,80,140,.35),transparent 45%);mix-blend-mode:screen;opacity:0}
+#zone{position:absolute;left:0;top:285px;width:1080px;height:1350px}
+.el{position:absolute;opacity:0;will-change:transform,opacity}
+.stk{left:50%;padding:20px 36px;border-radius:22px;font-weight:900;font-size:60px;line-height:1.08;text-align:center;white-space:nowrap;
+  background:#ffd400;color:#111;box-shadow:0 10px 0 #b58f00,0 18px 40px rgba(0,0,0,.45)}
+.stk.blue{background:#1e63ff;color:#fff;box-shadow:0 10px 0 #0c3aa8,0 18px 40px rgba(0,0,0,.45)}
+.stk.red{background:#ff2a3d;color:#fff;box-shadow:0 10px 0 #a30e1c,0 18px 40px rgba(0,0,0,.45)}
+.stk.green{background:#12b553;color:#fff;box-shadow:0 10px 0 #0a7535,0 18px 40px rgba(0,0,0,.45)}
+.stk.white{background:#fff;color:#111;box-shadow:0 10px 0 #bbb,0 18px 40px rgba(0,0,0,.45)}
+.stk small{display:block;font-size:38px;font-weight:700;margin-top:6px}
+.top{top:40px}            /* zone y 325 */
+.bot{top:1175px}          /* screen y 1460..~1620 */
+#tips{left:90px;top:30px;width:900px;padding:26px 36px;border-radius:28px;background:rgba(255,255,255,.96);box-shadow:0 22px 50px rgba(0,0,0,.45)}
+#tips h3{font-size:40px;font-weight:900;color:#1e63ff;letter-spacing:1px;margin-bottom:8px}
+.ti{display:flex;align-items:center;gap:22px;font-size:52px;font-weight:900;color:#111;margin:8px 0;opacity:0}
+.ti b{display:inline-flex;align-items:center;justify-content:center;width:70px;height:70px;border-radius:50%;color:#fff;font-size:44px;flex:none}
+.ti b.x{background:#ff2a3d}.ti b.ok{background:#12b553}
+#stamp{left:50%;top:60px;font-size:170px;font-weight:900;font-style:italic;color:#12b553;-webkit-text-stroke:8px #fff;text-shadow:0 12px 40px rgba(0,0,0,.6)}
+#badge{left:50%;top:20px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe45c,#ffb800 70%);border:12px solid #fff;
+  box-shadow:0 24px 60px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#111;font-weight:900;text-align:center}
+#badge .n{font-size:150px;line-height:.95}#badge .l{font-size:50px;line-height:1.05}
+#boxpop{left:760px;top:520px;width:270px;filter:drop-shadow(0 0 34px rgba(41,197,255,.95)) drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+#ctatitle{left:50%;top:40px;padding:16px 34px;border-radius:18px;background:#111;color:#fff;font-weight:900;font-size:56px;white-space:nowrap}
+#ctatitle span{color:#ffd400}
+#ctasub{left:50%;top:150px;padding:12px 28px;border-radius:14px;background:#fff;color:#111;font-weight:800;font-size:40px;white-space:nowrap}
+#cta{left:50%;top:1150px;padding:28px 56px;border-radius:999px;background:linear-gradient(90deg,#ff7a00,#ff2a6d);color:#fff;font-weight:900;font-size:66px;white-space:nowrap;box-shadow:0 12px 0 #a3123f,0 22px 50px rgba(0,0,0,.5)}
+</style></head><body>
+<div id="stage">
+  <img id="base">
+  <div id="leak"></div>
+  <div id="vig"></div>
+  <div id="zone">
+    <div id="s_tips" class="el stk bot">TIPS KAWAL MAKAN 💡<small>bersama Kak Cat</small></div>
+    <div id="s_menu" class="el stk blue top">BAIKKAN MENU 🍽️</div>
+    <div id="tips" class="el">
+      <h3>TIPS KAK CAT</h3>
+      <div class="ti" id="t1"><b class="x">✕</b>Stop snek &amp; jajan</div>
+      <div class="ti" id="t2"><b class="ok">✓</b>Tambah protein 🍗</div>
+      <div class="ti" id="t3"><b class="ok">✓</b>Makan fiber 🥦</div>
+    </div>
+    <div id="s_kawan" class="el stk green bot">KAWAN PUN PAKAI ✅</div>
+    <div id="s_betul" class="el stk white top">"BETUL KE KAU PAKAI?" 😲</div>
+    <div id="stamp" class="el">BETUL!</div>
+    <div id="s_dm" class="el stk blue top">📩 FOLLOWERS DM<br>SETIAP HARI</div>
+    <div id="s_order" class="el stk bot">🛒 TERUS ORDER!</div>
+    <div id="badge" class="el"><div class="n">2</div><div class="l">BULAN+<br>PAKAI KIYORA</div></div>
+    <img id="boxpop" class="el" src="../src/img/box.png">
+    <div id="ctatitle" class="el">KIYORA <span>GLP-1i</span> PATCH</div>
+    <div id="ctasub" class="el">Tampal je · Tanpa pil · Tanpa jarum</div>
+    <div id="cta" class="el">BELI SEKARANG 👇</div>
+  </div>
+  <div id="flash"></div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const easeIn = (x) => Math.pow(clamp(x), 3);
+const back = (x) => { x = clamp(x); const c = 2.2; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const env = (t, t0, t1, a = 0.25, b = 0.2) => (t < t0 || t > t1) ? 0 : Math.min(easeOut((t - t0) / a), 1 - easeIn((t - (t1 - b)) / b));
+
+const CUTS = [4.37, 23.33, 35.60, 45.13, 49.20];
+const PUNCH = [...CUTS, 34.59, 47.67];
+const SHAKE = [34.59];
+const STICKERS = [ // id, in, out, rotation
+  ['s_tips', 0.15, 4.30, -2], ['s_menu', 4.50, 9.95, 2], ['s_kawan', 27.0, 33.5, -2],
+  ['s_betul', 33.73, 34.55, 2], ['s_dm', 35.70, 42.45, -2], ['s_order', 42.57, 45.10, 2],
+];
+
+function pop(el, t, t0, t1, rot = 0) {
+  const k = env(t, t0, t1, 0.3, 0.18);
+  const s = t < t0 ? 0 : (t - t0 < 0.35 ? back((t - t0) / 0.35) : 1) * (t > t1 - 0.18 ? 1 - easeIn((t - (t1 - 0.18)) / 0.18) : 1);
+  el.style.opacity = k;
+  el.style.transform = `translateX(-50%) scale(${Math.max(s, 0)}) rotate(${rot}deg)`;
+}
+
+function render(t) {
+  let z = 1.0 + 0.03 * Math.sin(t * 0.4) ** 2;
+  for (const p of PUNCH) if (t >= p && t < p + 0.6) z += 0.10 * (1 - easeOut((t - p) / 0.6));
+  if (t > 49.2) z += 0.05 * easeOut((t - 49.2) / 3);
+  let sx = 0, sy = 0;
+  for (const s of SHAKE) if (t >= s && t < s + 0.4) { const a = 18 * (1 - (t - s) / 0.4); sx = a * Math.sin(t * 90); sy = a * Math.cos(t * 70); }
+  $('base').style.transform = `translate(${sx}px,${sy}px) scale(${z})`;
+  let blur = 0; for (const c of CUTS) if (Math.abs(t - c) < 0.12) blur = 9 * (1 - Math.abs(t - c) / 0.12);
+  $('base').style.filter = `contrast(1.06) saturate(1.12) brightness(1.02) blur(${blur}px)`;
+  let f = 0; for (const c of CUTS) if (t >= c - 0.03 && t < c + 0.25) f = Math.max(f, 0.8 * (1 - (t - c + 0.03) / 0.28));
+  $('flash').style.opacity = f;
+  let lk = 0; for (const c of [0, ...CUTS]) if (t >= c && t < c + 0.9) lk = Math.max(lk, Math.sin(Math.PI * (t - c) / 0.9) * 0.75);
+  $('leak').style.opacity = lk; $('leak').style.transform = `translateX(${(t * 40) % 200 - 100}px)`;
+
+  for (const [id, t0, t1, r] of STICKERS) pop($(id), t, t0, t1, r);
+
+  { const el = $('tips'), k = env(t, 10.0, 23.25, 0.3, 0.2);
+    el.style.opacity = k; el.style.transform = `translateY(${(1 - easeOut((t - 10.0) / 0.35)) * -60}px)`;
+    [['t1', 10.12], ['t2', 15.92], ['t3', 20.44]].forEach(([id, t0]) => {
+      const c = $(id), q = clamp((t - t0) / 0.3);
+      c.style.opacity = q; c.style.transform = `translateX(${(1 - easeOut(q)) * -60}px)`;
+      c.querySelector('b').style.transform = `scale(${t >= t0 ? back(clamp((t - t0) / 0.35)) : 0})`;
+    }); }
+
+  { const el = $('stamp'), k = env(t, 34.59, 35.55, 0.12, 0.15);
+    el.style.opacity = k; el.style.transform = `translateX(-50%) scale(${t >= 34.59 ? 2.2 - 1.2 * easeOut((t - 34.59) / 0.18) : 2.2}) rotate(-8deg)`; }
+
+  { const el = $('badge'), k = env(t, 47.6, 49.15, 0.3, 0.2);
+    el.style.opacity = k; el.style.transform = `translateX(-50%) scale(${t >= 47.6 ? back((t - 47.6) / 0.4) * (k < 1 && t > 48.9 ? k : 1) : 0}) rotate(${-6 + 3 * Math.sin(t * 4)}deg)`; }
+
+  { const el = $('boxpop'), k = env(t, 49.25, 53.6, 0.35, 0.01);
+    el.style.opacity = k;
+    el.style.transform = `scale(${t > 49.25 ? back((t - 49.25) / 0.45) : 0}) rotate(${8 + 4 * Math.sin(t * 2.5)}deg) translateY(${12 * Math.sin(t * 3)}px)`; }
+  pop($('ctatitle'), t, 49.3, 53.6); pop($('ctasub'), t, 49.6, 53.6);
+  { const c = $('cta'), kc = env(t, 49.9, 53.6, 0.3, 0.01);
+    c.style.opacity = kc; c.style.transform = `translateX(-50%) scale(${(t > 49.9 ? back((t - 49.9) / 0.4) : 0) * (1 + 0.05 * Math.sin(t * 9))})`; }
+}
+
+window.setFrame = (url, t) => new Promise((res) => { const b = $('base'); b.onload = () => { render(t); res(); }; b.src = url; });
+window.ready = Promise.all([...document.images].filter(i => i.id !== 'base').map(i => i.decode().catch(() => {}))).then(() => document.fonts.ready);
+</script>
+</body></html>

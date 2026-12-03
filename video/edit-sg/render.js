@@ -16,7 +16,7 @@ const url = (buf) => 'data:image/jpeg;base64,' + buf.toString('base64');
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: W, height: H } });
-  await page.goto('file://' + path.join(__dirname, 'fx.html'));
+  await page.goto('file://' + path.join(__dirname, process.env.FX || 'fx.html'));
   await page.evaluate(() => window.ready);
   if (si > -1) {
     for (const t of process.argv[si + 1].split(',').map(Number)) {

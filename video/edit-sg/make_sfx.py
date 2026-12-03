@@ -1,6 +1,6 @@
 """Synthesises the SFX track (whoosh / pop / ding / boom) aligned to fx.html cues.
 
-    python3 make_sfx.py out.wav 56.53
+    python3 make_sfx.py out.wav 56.53 [cues.json]   # cues.json: {"whoosh":[..],"pop":[..],"ding":[..],"boom":[..]}
 """
 import sys, wave
 import numpy as np
@@ -43,6 +43,10 @@ CUES = [
 ]
 
 out, dur = sys.argv[1], float(sys.argv[2])
+if len(sys.argv) > 3:
+    import json
+    FN = {'whoosh': whoosh, 'pop': pop, 'ding': ding, 'boom': boom}
+    CUES = [(FN[k], v) for k, v in json.load(open(sys.argv[3])).items()]
 mix = np.zeros(int(SR * dur) + SR)
 for fn, times in CUES:
     for t0 in times:
