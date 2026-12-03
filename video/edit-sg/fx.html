@@ -1,0 +1,199 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../src/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:'Montserrat',sans-serif}
+#stage{position:absolute;inset:0;overflow:hidden}
+#base{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:50% 42%;filter:contrast(1.06) saturate(1.12) brightness(1.02)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.42) 100%);pointer-events:none}
+#red{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(220,0,30,.65) 100%);opacity:0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#leak{position:absolute;inset:-20%;background:radial-gradient(circle at 20% 30%,rgba(255,170,60,.55),transparent 40%),radial-gradient(circle at 80% 70%,rgba(255,80,140,.35),transparent 45%);mix-blend-mode:screen;opacity:0}
+#bar{position:absolute;left:0;top:0;height:10px;background:linear-gradient(90deg,#1e63ff,#29c5ff,#ffd400);box-shadow:0 0 14px #29c5ff}
+.el{position:absolute;opacity:0;will-change:transform,opacity}
+.stk{left:50%;top:230px;padding:22px 38px;border-radius:22px;font-weight:900;font-size:66px;line-height:1.05;text-align:center;white-space:nowrap;
+  background:#ffd400;color:#111;box-shadow:0 10px 0 #b58f00,0 18px 40px rgba(0,0,0,.45);transform:translateX(-50%)}
+.stk.blue{background:#1e63ff;color:#fff;box-shadow:0 10px 0 #0c3aa8,0 18px 40px rgba(0,0,0,.45)}
+.stk.red{background:#ff2a3d;color:#fff;box-shadow:0 10px 0 #a30e1c,0 18px 40px rgba(0,0,0,.45)}
+.stk.white{background:#fff;color:#111;box-shadow:0 10px 0 #bbb,0 18px 40px rgba(0,0,0,.45)}
+.stk small{display:block;font-size:40px;font-weight:700;margin-top:6px}
+.broll{left:70px;top:150px;width:940px;height:752px;border:14px solid #fff;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.broll img{width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.lbl{left:50%;top:860px;transform:translateX(-50%);padding:18px 34px;border-radius:18px;font-weight:900;font-size:54px;white-space:nowrap;color:#fff;background:#111;box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.lbl.red{background:#ff2a3d}.lbl.green{background:#12b553}.lbl.blue{background:#1e63ff}
+#boxpop{right:40px;top:930px;width:250px;filter:drop-shadow(0 0 30px rgba(41,197,255,.9)) drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+#stamp{left:50%;top:330px;font-size:190px;font-weight:900;font-style:italic;color:#ff2a3d;-webkit-text-stroke:8px #fff;text-shadow:0 12px 40px rgba(0,0,0,.6);transform:translateX(-50%)}
+#shine{left:0;top:0;width:1080px;height:1920px;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);mix-blend-mode:overlay}
+#check{left:90px;top:170px;width:900px;padding:36px 44px;border-radius:30px;background:rgba(255,255,255,.96);box-shadow:0 26px 60px rgba(0,0,0,.45)}
+#check h3{font-size:46px;font-weight:900;color:#1e63ff;margin-bottom:18px;letter-spacing:1px}
+.ci{display:flex;align-items:center;gap:26px;font-size:62px;font-weight:900;color:#111;margin:14px 0;opacity:0}
+.ci b{display:inline-flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;background:#12b553;color:#fff;font-size:56px;flex:none}
+#cta{left:50%;top:1540px;transform:translateX(-50%);padding:30px 60px;border-radius:999px;background:linear-gradient(90deg,#ff7a00,#ff2a6d);color:#fff;font-weight:900;font-size:68px;white-space:nowrap;box-shadow:0 12px 0 #a3123f,0 22px 50px rgba(0,0,0,.5)}
+#arrow{left:50%;top:1720px;font-size:110px;transform:translateX(-50%)}
+#ctabox{left:770px;top:780px;width:270px;filter:drop-shadow(0 0 40px rgba(41,197,255,.95)) drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+#ctatitle{left:50%;top:230px;transform:translateX(-50%);padding:16px 34px;border-radius:18px;background:#111;color:#fff;font-weight:900;font-size:52px;white-space:nowrap}
+#ctatitle span{color:#ffd400}
+#tampal{left:50%;top:1560px;transform:translateX(-50%)}
+#ring{left:540px;top:960px;width:10px;height:10px;border:10px solid #ffd400;border-radius:50%}
+.spark{position:absolute;width:26px;height:26px;background:radial-gradient(circle,#fff 0,#fff 20%,rgba(255,230,120,.0) 70%);opacity:0}
+</style></head><body>
+<div id="stage">
+  <img id="base">
+  <div id="leak"></div>
+  <div id="vig"></div>
+  <div id="red"></div>
+  <div id="shine" class="el"></div>
+  <div id="sparks"></div>
+
+  <div id="s_rahsia" class="el stk">RAHSIA KAWAL<br>CRAVING 🤫</div>
+  <img id="boxpop" class="el" src="../src/img/box.png">
+  <div id="s_craving" class="el stk blue">CONTROL CRAVING 💪</div>
+  <div id="s_pernah" class="el stk white" style="font-size:96px">PERNAH TAK? 🤔</div>
+  <div id="s_rindu" class="el stk">RINDU SIZE DULU? 🥺</div>
+
+  <div id="b_diet" class="el broll"><img src="../src/img/diet-gagal.jpg"></div>
+  <div id="l_diet" class="el lbl red">DIET ASYIK GAGAL ❌</div>
+
+  <div id="b_food" class="el broll"><img src="../src/img/hook-makan.jpg"></div>
+  <div id="l_food1" class="el lbl green">✅ BOLEH MAKAN FAVOURITE FOOD</div>
+  <div id="l_food2" class="el lbl blue">🍽️ PORTION TERKAWAL</div>
+
+  <div id="b_bosan" class="el broll"><img src="../src/img/craving-manis.jpg"></div>
+  <div id="l_bosan" class="el lbl red">⚠️ MAKAN SEBAB BOSAN</div>
+  <div id="stamp" class="el">BAHAYA!</div>
+
+  <div id="s_kunyah" class="el stk red">😬 MENGUNYAH<br>TANPA SEDAR</div>
+  <div id="s_boleh" class="el stk blue">SEBENARNYA<br>BOLEH DIET ✨</div>
+
+  <div id="check" class="el">
+    <h3>DENGAN KIYORA PATCH</h3>
+    <div class="ci" id="c1"><b>✓</b>Kawal craving</div>
+    <div class="ci" id="c2"><b>✓</b>Kawal manis</div>
+    <div class="ci" id="c3"><b>✓</b>Kawal selera makan</div>
+  </div>
+
+  <div id="tampal" class="el stk"><span>TAMPAL JE 🩹</span><small>Lengan atau perut</small></div>
+
+  <img id="ctabox" class="el" src="../src/img/box.png">
+  <div id="ctatitle" class="el">KIYORA <span>GLP-1i</span> PATCH</div>
+  <div id="cta" class="el">BELI SEKARANG</div>
+  <div id="arrow" class="el">👇</div>
+
+  <div id="flash"></div>
+  <div id="bar"></div>
+</div>
+<script>
+const DUR = 56.53;
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const easeIn = (x) => Math.pow(clamp(x), 3);
+const back = (x) => { x = clamp(x); const c = 2.2; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+// 0..1 envelope: in over `a` sec at t0, out over `b` sec ending at t1
+const env = (t, t0, t1, a = 0.25, b = 0.2) => (t < t0 || t > t1) ? 0 : Math.min(easeOut((t - t0) / a), 1 - easeIn((t - (t1 - b)) / b));
+
+// Cuts / transitions (output seconds)
+const CUTS = [8.70, 17.53];
+const PUNCH = [8.70, 17.53, 30.55, 39.29, 53.99];   // zoom kicks
+const SHAKE = [8.70, 30.55];
+
+// Pop-in stickers: [id, t0, t1, rot]
+const STICKERS = [
+  ['s_rahsia', 0.15, 2.85, -3], ['s_craving', 4.3, 6.1, 2], ['s_pernah', 8.72, 9.70, -4],
+  ['s_rindu', 12.9, 15.35, 3], ['s_kunyah', 34.1, 36.9, -2], ['s_boleh', 39.29, 41.35, 2],
+  ['tampal', 48.0, 51.3, -2],
+];
+// B-roll cards: [card, label(s), t0, t1, rot]
+const BROLL = [
+  ['b_diet', [['l_diet', 15.62, 17.48]], 15.48, 17.50, -2],
+  ['b_food', [['l_food1', 21.40, 23.60], ['l_food2', 23.63, 26.55]], 21.25, 26.60, 2],
+  ['b_bosan', [['l_bosan', 26.75, 30.50]], 26.63, 30.52, -2],
+];
+
+// sparkles for product shot
+const SPK = []; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < 18; i++) {
+  const d = document.createElement('div'); d.className = 'spark';
+  d.style.left = (120 + rnd() * 840) + 'px'; d.style.top = (300 + rnd() * 1100) + 'px';
+  $('sparks').appendChild(d); SPK.push([d, 6.3 + rnd() * 2.2]);
+}
+
+function pop(el, t, t0, t1, rot = 0, extra = '') {
+  const k = env(t, t0, t1, 0.3, 0.18);
+  const s = t < t0 ? 0 : (t - t0 < 0.35 ? back((t - t0) / 0.35) : 1) * (t > t1 - 0.18 ? 1 - easeIn((t - (t1 - 0.18)) / 0.18) : 1);
+  el.style.opacity = k;
+  el.style.transform = `translateX(-50%) scale(${Math.max(s, 0)}) rotate(${rot}deg) ${extra}`;
+}
+
+function render(t) {
+  // --- base: zoom drift + punch kicks + shake
+  let z = 1.0 + 0.035 * ((t % 9) / 9);
+  for (const p of PUNCH) if (t >= p && t < p + 0.6) z += 0.12 * (1 - easeOut((t - p) / 0.6));
+  if (t > 51.37) z += 0.05 * easeOut((t - 51.37) / 3);
+  let sx = 0, sy = 0, rot = 0;
+  for (const s of SHAKE) if (t >= s && t < s + 0.4) { const a = 22 * (1 - (t - s) / 0.4); sx = a * Math.sin(t * 90); sy = a * Math.cos(t * 70); rot = a * 0.05 * Math.sin(t * 60); }
+  $('base').style.transform = `translate(${sx}px,${sy}px) scale(${z}) rotate(${rot}deg)`;
+  let blur = 0;
+  for (const c of CUTS) if (Math.abs(t - c) < 0.12) blur = 10 * (1 - Math.abs(t - c) / 0.12);
+  $('base').style.filter = `contrast(1.06) saturate(1.12) brightness(1.02) blur(${blur}px)`;
+
+  // flash on cuts
+  let f = 0; for (const c of CUTS) if (t >= c - 0.03 && t < c + 0.25) f = Math.max(f, 0.85 * (1 - (t - c + 0.03) / 0.28));
+  $('flash').style.opacity = f;
+  // light leak at cuts & CTA
+  let lk = 0; for (const c of [0, ...CUTS, 51.37]) if (t >= c && t < c + 0.9) lk = Math.max(lk, Math.sin(Math.PI * (t - c) / 0.9) * 0.8);
+  $('leak').style.opacity = lk; $('leak').style.transform = `translateX(${(t * 40) % 200 - 100}px)`;
+  // danger red pulse
+  $('red').style.opacity = t >= 30.5 && t < 31.7 ? 0.7 * Math.abs(Math.sin((t - 30.5) * Math.PI * 2.2)) : 0;
+
+  // product shot shine + sparkles
+  $('shine').style.opacity = t > 6.3 && t < 8.6 ? 1 : 0;
+  $('shine').style.transform = `translateX(${-1100 + 2200 * clamp((t - 6.4) / 1.4)}px)`;
+  for (const [d, t0] of SPK) { const k = t - t0; d.style.opacity = k > 0 && k < 0.6 ? Math.sin(Math.PI * k / 0.6) : 0; d.style.transform = `scale(${1 + 2 * clamp(k / 0.6)}) rotate(45deg)`; }
+
+  for (const [id, t0, t1, r] of STICKERS) pop($(id), t, t0, t1, r);
+
+  // floating product box (hook)
+  { const el = $('boxpop'), k = env(t, 1.9, 6.15, 0.35, 0.25);
+    const s = t > 1.9 && t < 2.3 ? back((t - 1.9) / 0.4) : 1;
+    el.style.opacity = k; el.style.transform = `scale(${s * (0.6 + 0.4 * k)}) rotate(${8 + 4 * Math.sin(t * 2.5)}deg) translateY(${10 * Math.sin(t * 3)}px)`; }
+
+  for (const [card, labels, t0, t1, r] of BROLL) {
+    const el = $(card), k = env(t, t0, t1, 0.28, 0.22);
+    const slide = (1 - easeOut((t - t0) / 0.32)) * 1200 + easeIn((t - (t1 - 0.22)) / 0.22) * -1200;
+    el.style.opacity = k;
+    el.style.transform = `translateX(${t < t0 ? 1200 : slide}px) rotate(${r}deg)`;
+    el.querySelector('img').style.transform = `scale(${1.05 + 0.12 * clamp((t - t0) / (t1 - t0))})`;
+    for (const [lid, l0, l1] of labels) pop($(lid), t, l0, l1, -r * 0.8);
+  }
+  // BAHAYA stamp
+  { const el = $('stamp'), k = env(t, 30.55, 31.68, 0.12, 0.15);
+    const s = t >= 30.55 ? 2.4 - 1.4 * easeOut((t - 30.55) / 0.18) : 2.4;
+    el.style.opacity = k; el.style.transform = `translateX(-50%) scale(${s}) rotate(-8deg)`; }
+
+  // checklist
+  { const el = $('check'), k = env(t, 41.3, 47.85, 0.3, 0.25);
+    el.style.opacity = k; el.style.transform = `translateY(${(1 - easeOut((t - 41.3) / 0.35)) * -80}px)`;
+    [['c1', 41.47], ['c2', 43.69], ['c3', 45.53]].forEach(([id, t0]) => {
+      const c = $(id), q = clamp((t - t0) / 0.3);
+      c.style.opacity = q; c.style.transform = `translateX(${(1 - easeOut(q)) * -60}px)`;
+      c.querySelector('b').style.transform = `scale(${t >= t0 ? back(clamp((t - t0) / 0.35)) : 0})`;
+    }); }
+
+  // CTA
+  { const k = env(t, 51.45, 56.6, 0.35, 0.01);
+    const bx = $('ctabox'); bx.style.opacity = k;
+    bx.style.transform = `scale(${t > 51.45 ? back((t - 51.45) / 0.45) : 0}) rotate(${4 * Math.sin(t * 2)}deg) translateY(${12 * Math.sin(t * 3)}px)`;
+    pop($('ctatitle'), t, 51.75, 56.6);
+    const c = $('cta'), kc = env(t, 53.95, 56.6, 0.3, 0.01);
+    c.style.opacity = kc; c.style.transform = `translateX(-50%) scale(${(t > 53.95 ? back((t - 53.95) / 0.4) : 0) * (1 + 0.05 * Math.sin(t * 9))})`;
+    const a = $('arrow'); a.style.opacity = kc; a.style.transform = `translateX(-50%) translateY(${Math.abs(Math.sin(t * 6)) * 30}px)`; }
+
+  $('bar').style.width = (1080 * clamp(t / DUR)) + 'px';
+}
+
+window.setFrame = (url, t) => new Promise((res) => { const b = $('base'); b.onload = () => { render(t); res(); }; b.src = url; });
+window.ready = Promise.all([...document.images].filter(i => i.id !== 'base').map(i => i.decode().catch(() => {}))).then(() => document.fonts.ready);
+</script>
+</body></html>
