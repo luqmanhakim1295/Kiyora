@@ -13,3 +13,17 @@ python3 make_sfx.py sfx.wav 56.53
 ```
 
 Meta: ad `120258480708110771` "KIYORA - Patch17 VFX (video 56s)" dalam campaign *27/11 - SG Kiyora*, dicipta PAUSED.
+
+---
+
+# Sembang Santai (Kak Cat) — Edit VFX untuk KIYORA SG (53.5s, 9:16, overlay dalam zon 4:5)
+
+Sumber: Google Drive, 125.6s temuramah. Audio asal dikekalkan.
+
+- **Potongan (src):** 10.15–14.50 (soalan hook), 23.85–42.80 (tips menu/snek/protein/fiber), 80.10–92.35 (kawan pakai Kiyora),
+  98.85–108.37 (followers DM & beli), 113.40–117.45 (dua bulan lebih), 122.70–125.10 + freeze 1.9s untuk CTA.
+  Potong segmen satu-satu lalu `concat` (trim berbilang dalam satu filtergraph kehabisan memori).
+- **Overlay:** `fx-kawal.html` — semua elemen dalam zon 4:5 (1080×1350, y 285–1635). Render: `FX=fx-kawal.html node render.js base.mov out.mp4`.
+- **SFX:** `python3 make_sfx.py sfx.wav 53.5 sfx-kawal.json`.
+
+Meta: ad `120258480867740771` "KIYORA - Sembang Santai VFX (video 53s)" dalam campaign *27/11 - SG Kiyora*, dicipta PAUSED.
