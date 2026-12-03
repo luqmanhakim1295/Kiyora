@@ -2,6 +2,7 @@
 //
 //   node render.js --src raw.mp4                    -> out/video-silent.mp4
 //   node render.js --src raw.mp4 --stills 3,31,97   -> out/still-<t>.jpg previews
+//   node render.js --src raw30.mkv --tl timeline30.js --out video30-silent.mp4   (30s version)
 //
 // Each source frame is decoded by ffmpeg (MJPEG pipe), drawn into the page as the base
 // layer (zoom/shake/grade applied in CSS), then the whole page is screenshotted.
@@ -14,12 +15,14 @@ const FPS = 30, W = 1080, H = 1920;
 const ROOT = __dirname, OUT = path.join(ROOT, 'out');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > -1 ? process.argv[i + 1] : d; };
 const SRC = path.resolve(arg('--src', path.join(ROOT, 'raw.mp4')));
-const TL = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'timeline.js'), 'utf8').replace(/^[\s\S]*?window\.TL = /, '').replace(/;\s*$/, ''));
+const TLFILE = arg('--tl', 'timeline.js');
+const OUTNAME = arg('--out', 'video-silent.mp4');
+const TL = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', TLFILE), 'utf8').replace(/^[\s\S]*?window\.TL = /, '').replace(/;\s*$/, ''));
 
 async function openPage() {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: W, height: H } });
-  await page.goto('file://' + path.join(ROOT, 'src', 'overlay.html'));
+  await page.goto('file://' + path.join(ROOT, 'src', 'overlay.html') + '?tl=' + TLFILE);
   await page.evaluate(() => window.ready);
   return { browser, page };
 }
@@ -52,7 +55,7 @@ async function stills(times) {
 }
 
 async function video() {
-  const out = path.join(OUT, 'video-silent.mp4');
+  const out = path.join(OUT, OUTNAME);
   const { browser, page } = await openPage();
   const enc = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', out], { stdio: ['pipe', 'inherit', 'inherit'] });

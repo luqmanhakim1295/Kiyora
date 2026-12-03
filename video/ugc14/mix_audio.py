@@ -1,6 +1,7 @@
 """Mix the original UGC audio with synthesized SFX (no external services).
 
     python3 mix_audio.py --src raw.mp4   -> out/audio-mix.wav (98.25s, 48 kHz stereo)
+    python3 mix_audio.py --src raw30.mkv --tl timeline30.js --out audio30-mix.wav
 
 SFX are placed from src/timeline.js: pop on each title, whoosh on each scene card,
 impact on big shakes, riser into the product reveal, ding + soft pad on the end card.
@@ -13,8 +14,8 @@ SR = 48000
 ROOT = Path(__file__).parent
 rng = np.random.default_rng(7)
 
-def tl():
-    txt = (ROOT / "src" / "timeline.js").read_text()
+def tl(name):
+    txt = (ROOT / "src" / name).read_text()
     return json.loads(re.sub(r"^[\s\S]*?window\.TL = ", "", txt).rstrip().rstrip(";"))
 
 def env(n, a, r):  # attack/release exponential envelope
@@ -77,8 +78,9 @@ def place(buf, clip, t, gain_db, pan=0.0):
     buf[i:i + len(clip), 1] += clip * g * (1 + min(pan, 0))
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--src", default=str(ROOT / "raw.mp4")); a = ap.parse_args()
-    T = tl(); total = int(T["END"] * SR)
+    ap = argparse.ArgumentParser(); ap.add_argument("--src", default=str(ROOT / "raw.mp4"))
+    ap.add_argument("--tl", default="timeline.js"); ap.add_argument("--out", default="audio-mix.wav"); a = ap.parse_args()
+    T = tl(a.tl); total = int(T["END"] * SR)
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", a.src, "-vn", "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
     vo = np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
     cut = int(T["SRC_END"] * SR)
@@ -93,8 +95,9 @@ def main():
         place(sfx, Wh, t0 - .08, -20)
     for t0, _t1, amp in T["shake"]:
         if amp >= 14: place(sfx, Im, t0, -15)
-    place(sfx, riser(1.5), T["blackText"][0] + .05, -20)
-    place(sfx, Im, T["sweep"][0], -13)
+    if T.get("blackText"): place(sfx, riser(1.5), T["blackText"][0] + .05, -20)
+    if T.get("riser"): place(sfx, riser(T["riser"][1] - T["riser"][0]), T["riser"][0], -20)
+    if T.get("sweep"): place(sfx, Im, T["sweep"][0], -13)
     place(sfx, Wh, T["SRC_END"] - .12, -17)
     place(sfx, ding(), T["SRC_END"] + .8, -17)
     place(sfx, pad(T["END"] - T["SRC_END"]), T["SRC_END"], -24)
@@ -104,9 +107,9 @@ def main():
     out_dir = ROOT / "out"; out_dir.mkdir(exist_ok=True)
     tmp = out_dir / "audio-raw.f32"; tmp.write_bytes(out.astype(np.float32).tobytes())
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", str(tmp),
-                    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", str(SR), str(out_dir / "audio-mix.wav")], check=True)
+                    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", str(SR), str(out_dir / a.out)], check=True)
     tmp.unlink()
-    print("wrote", out_dir / "audio-mix.wav")
+    print("wrote", out_dir / a.out)
 
 if __name__ == "__main__":
     main()

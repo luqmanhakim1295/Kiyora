@@ -2,3 +2,6 @@ raw.mp4
 out/still-*.jpg
 out/video-silent.mp4
 out/audio-mix.wav
+raw30.mkv
+out/video30-silent.mp4
+out/audio30-mix.wav
